@@ -1,0 +1,174 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CRUD — Mesa &amp; Sala{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/datatables.min.css' %}">
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    <script src="{% static 'js/datatables.min.js' %}"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-canvas: #f8f5f0;
+            --bg-surface: #ffffff;
+            --bg-subtle: #f1ece3;
+            --ink-primary: #1c1917;
+            --ink-secondary: #57534e;
+            --accent-terracotta: #b8502a;
+            --accent-terracotta-hover: #993f1f;
+            --border-hairline: #e6dfd3;
+        }
+
+        body {
+            background-color: var(--bg-canvas);
+            color: var(--ink-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        h1, h2, .brand-mark {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+
+        .navbar-bistro {
+            background-color: var(--bg-surface);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .brand-mark {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: var(--ink-primary) !important;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-terracotta);
+        }
+
+        .nav-link-crud {
+            color: var(--ink-secondary) !important;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 0.4rem 0.7rem !important;
+            border-radius: 0.5rem;
+        }
+
+        .nav-link-crud:hover,
+        .nav-link-crud.active {
+            color: var(--ink-primary) !important;
+            background-color: var(--bg-subtle);
+        }
+
+        .card-crud {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: 0.9rem;
+            padding: 1.25rem;
+            height: 100%;
+            transition: border-color 0.15s ease, transform 0.15s ease;
+        }
+
+        .card-crud:hover {
+            border-color: var(--accent-terracotta);
+            transform: translateY(-2px);
+        }
+
+        .btn-terracotta {
+            background-color: var(--accent-terracotta);
+            border-color: var(--accent-terracotta);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 0.55rem;
+        }
+
+        .btn-terracotta:hover {
+            background-color: var(--accent-terracotta-hover);
+            border-color: var(--accent-terracotta-hover);
+            color: #fff;
+        }
+
+        .btn-outline-bistro {
+            border: 1px solid var(--border-hairline);
+            background-color: var(--bg-subtle);
+            color: var(--ink-primary);
+            font-weight: 500;
+            border-radius: 0.55rem;
+        }
+
+        .btn-outline-bistro:hover {
+            background-color: #e6dfd3;
+            color: var(--ink-primary);
+        }
+
+        .footer-bistro {
+            margin-top: auto;
+            border-top: 1px solid var(--border-hairline);
+            background-color: var(--bg-subtle);
+            color: var(--ink-secondary);
+            font-size: 0.85rem;
+        }
+    </style>
+
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-bistro sticky-top">
+        <div class="container">
+            <a class="brand-mark" href="{% block brand_url %}{% url 'home' %}{% endblock %}">
+                <span class="brand-dot"></span>
+                <span>Restaurante</span>
+            </a>
+
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#crudNav" aria-controls="crudNav" aria-expanded="false" aria-label="Menú CRUD">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="crudNav">
+                <ul class="navbar-nav ms-auto flex-wrap gap-1 my-2 my-lg-0">
+{% block nav_items %}
+<li class="nav-item"><a class="nav-link nav-link-crud {% if 'rol' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'lista_rol' %}">Roles</a></li>
+<li class="nav-item"><a class="nav-link nav-link-crud {% if 'usuario' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'lista_usuario' %}">Usuarios</a></li>
+<li class="nav-item"><a class="nav-link nav-link-crud {% if 'restaurante' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'lista_restaurante' %}">Restaurantes</a></li>
+<li class="nav-item"><a class="nav-link nav-link-crud {% if 'mesa' in request.resolver_match.url_name and 'reserva' not in request.resolver_match.url_name %}active{% endif %}" href="{% url 'lista_mesa' %}">Mesas</a></li>
+<li class="nav-item"><a class="nav-link nav-link-crud {% if 'reserva' in request.resolver_match.url_name and 'historial' not in request.resolver_match.url_name and 'mesa' not in request.resolver_match.url_name %}active{% endif %}" href="{% url 'lista_reserva' %}">Reservas</a></li>
+<li class="nav-item"><a class="nav-link nav-link-crud {% if 'reservamesa' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'lista_reservamesa' %}">Reserva-Mesa</a></li>
+<li class="nav-item"><a class="nav-link nav-link-crud {% if 'historialestadoreserva' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'lista_historialestadoreserva' %}">Historial</a></li>
+<li class="nav-item"><a class="nav-link nav-link-crud {% if 'situacionexcepcional' in request.resolver_match.url_name %}active{% endif %}" href="{% url 'lista_situacionexcepcional' %}">Excepciones</a></li>
+{% endblock %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container py-4">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer-bistro py-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <span><strong>reservasRestaurant</strong></span>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -12,6 +12,9 @@ class Rol(models.Model):
     created_at = models.DateTimeField(default=now)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+        return self.nombre
+
 
 class Usuario(models.Model):
     rol = models.ForeignKey(Rol, on_delete=CASCADE)
@@ -20,12 +23,15 @@ class Usuario(models.Model):
     email = models.EmailField(null=False)
     telefono = models.CharField(max_length=20, null=False)
     password = models.CharField(max_length=128, null=False)
-    calificacion_comportamiento = models.FloatField(default=5.0)
+    calificacion_comportamiento = models.FloatField(default=0.0)
     total_inasistencias = models.IntegerField(default=0)
     ultimo_acceso = models.DateTimeField(default=now)
     activo = models.BooleanField(default=True)
     created_at = models.DateTimeField(default=now)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+                return self.nombre
 
 
 class Restaurante(models.Model):
@@ -44,6 +50,9 @@ class Restaurante(models.Model):
     created_at = models.DateTimeField(default=now)
     updated_at = models.DateTimeField(auto_now=True)
 
+    def __str__(self):
+            return self.nombre
+
 
 class Mesa(models.Model):
     restaurante = models.ForeignKey(Restaurante, on_delete=CASCADE)
@@ -55,6 +64,9 @@ class Mesa(models.Model):
     activo = models.BooleanField(default=True)
     created_at = models.DateTimeField(default=now)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+                return self.codigo_mesa
 
 
 class Reserva(models.Model):
@@ -71,6 +83,9 @@ class Reserva(models.Model):
     activo = models.BooleanField(default=True)
     created_at = models.DateTimeField(default=now)
     updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+                return self.codigo_reserva
 
 
 class ReservaMesa(models.Model):

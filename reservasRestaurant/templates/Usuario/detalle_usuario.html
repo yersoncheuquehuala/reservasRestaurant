@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Detalle de Usuario — Mesa &amp; Sala{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+        <h1 class="fw-bold mb-1">Detalle del usuario</h1>
+        <p class="text-secondary small mb-0">Información completa del registro #{{ object.id }}.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{% url 'editar_usuario' object.pk %}" class="btn btn-outline-bistro">
+            <i class="bi bi-pencil me-1"></i> Editar
+        </a>
+        <a href="{% url 'lista_usuario' %}" class="btn btn-outline-bistro">
+            <i class="bi bi-arrow-left me-1"></i> Volver a la lista
+        </a>
+    </div>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card-crud p-4">
+            <div class="d-flex justify-content-between align-items-start border-bottom pb-3 mb-3">
+                <div>
+                    <h2 class="h4 fw-bold mb-1">{{ object.nombre }} {{ object.apellidos }}</h2>
+                    <span class="text-secondary small">{{ object.email }}</span>
+                </div>
+                {% if object.activo %}
+                    <span class="badge text-bg-success">Activo</span>
+                {% else %}
+                    <span class="badge text-bg-secondary">Inactivo</span>
+                {% endif %}
+            </div>
+
+            <dl class="row mb-0">
+                <dt class="col-sm-4 text-secondary">Rol</dt>
+                <dd class="col-sm-8">{{ object.rol }}</dd>
+
+                <dt class="col-sm-4 text-secondary">Teléfono</dt>
+                <dd class="col-sm-8">{{ object.telefono|default:"No registrado" }}</dd>
+
+                <dt class="col-sm-4 text-secondary">Calificación</dt>
+                <dd class="col-sm-8">{{ object.calificacion_comportamiento }}</dd>
+
+                <dt class="col-sm-4 text-secondary">Total inasistencias</dt>
+                <dd class="col-sm-8">{{ object.total_inasistencias }}</dd>
+
+                <dt class="col-sm-4 text-secondary">Último acceso</dt>
+                <dd class="col-sm-8">{{ object.ultimo_acceso }}</dd>
+
+                <dt class="col-sm-4 text-secondary">Estado lógico</dt>
+                <dd class="col-sm-8">{% if object.activo %}Habilitado{% else %}Deshabilitado{% endif %}</dd>
+
+                <dt class="col-sm-4 text-secondary">Creado</dt>
+                <dd class="col-sm-8">{{ object.created_at }}</dd>
+
+                <dt class="col-sm-4 text-secondary">Actualizado</dt>
+                <dd class="col-sm-8 mb-0">{{ object.updated_at }}</dd>
+            </dl>
+        </div>
+    </div>
+</div>
+{% endblock %}

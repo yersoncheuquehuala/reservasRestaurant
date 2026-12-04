@@ -21,5 +21,5 @@ from reservasRestaurant import views
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.home_page_view, name='home'),
-    path('reservasRestaurant/',include('reservasRestaurant.urls'))
+    path('reservas/',include('reservasRestaurant.urls'))
 ]

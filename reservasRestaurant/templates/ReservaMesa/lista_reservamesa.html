@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}Reservas y Mesas — Mesa &amp; Sala{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+        <h1 class="fw-bold mb-1">Asignación de mesas (ReservaMesa)</h1>
+        <p class="text-secondary small mb-0">Relación entre reservas y mesas asignadas.</p>
+    </div>
+    <a href="{% url 'crear_reservamesa' %}" class="btn btn-terracotta">
+        <i class="bi bi-plus-lg me-1"></i> Nueva asignación
+    </a>
+</div>
+
+<div class="card-crud">
+    <div class="table-responsive">
+        <table id="tabla-reservamesa" class="table table-hover align-middle mb-0 w-100">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Reserva</th>
+                    <th>Mesa</th>
+                    <th>Estado</th>
+                    <th class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in object_list %}
+                <tr>
+                    <td>{{ item.id }}</td>
+                    <td class="fw-semibold">{{ item.reserva }}</td>
+                    <td>{{ item.mesa }}</td>
+                    <td>
+                        {% if item.activo %}
+                            <span class="badge text-bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge text-bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end">
+                        <a href="{% url 'detalle_reservamesa' item.pk %}" class="btn btn-outline-bistro btn-sm">
+                            <i class="bi bi-eye me-1"></i> Detalle
+                        </a>
+                        <a href="{% url 'editar_reservamesa' item.pk %}" class="btn btn-outline-bistro btn-sm">
+                            <i class="bi bi-pencil me-1"></i> Editar
+                        </a>
+                        <a href="{% url 'estado_reservamesa' item.pk %}" class="btn btn-outline-bistro btn-sm">Estado</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    $(document).ready(function () {$('#tabla-reservamesa').DataTable({
+            pageLength: 10,
+            order: [[0, 'asc']],
+            language: {
+                url: 'https://cdn.datatables.net/plug-ins/2.1.8/i18n/es-ES.json'
+            },
+            columnDefs: [
+                { orderable: false, searchable: false, targets: -1 }
+            ]
+        });
+    });
+</script>
+{% endblock %}
