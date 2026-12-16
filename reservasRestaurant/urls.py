@@ -1,6 +1,10 @@
 from django.urls import path,include
-from rest_framework import routers
+from rest_framework import routers, permissions
 from reservasRestaurant import views
+from django.contrib.auth import views as auth_views
+from django.contrib import admin
+from drf_yasg.views import get_schema_view
+from drf_yasg import openapi
 
 router = routers.DefaultRouter()
 
@@ -13,8 +17,19 @@ router = routers.DefaultRouter()
 #router.register(r'historialestadoreserva', views.HistorialEstadoReservaViewSet)
 #router.register(r'situacionexcepcional', views.SituacionExcepcionalViewSet)
 
+schema_view = get_schema_view(
+    openapi.Info(
+        title="API Mesa & Sala — Reservas de Restaurante",
+        default_version='v1',
+        description="Documentación automática de la API REST de reservasRestaurant",
+    ),
+    public=True,
+    permission_classes=(permissions.AllowAny,),
+)
 
 urlpatterns = [
+    #path('admin/', admin.site.urls),
+
     path('Rol/', views.RolListView.as_view(), name='lista_rol'),
     path('Rol/crear', views.RolCreateView.as_view(), name='crear_rol'),
     path('Rol/<int:pk>/editar', views.RolUpdateView.as_view(), name='editar_rol'),
@@ -62,4 +77,17 @@ urlpatterns = [
     path('SituacionExcepcional/<int:pk>/editar/', views.SituacionExcepcionalUpdateView.as_view(), name='editar_situacionexcepcional'),
     path('SituacionExcepcional/<int:pk>/estado/', views.SituacionExcepcionalCambiarEstadoView.as_view(), name='estado_situacionexcepcional'),
     path('SituacionExcepcional/<int:pk>/', views.SituacionExcepcionalDetailView.as_view(), name='detalle_situacionexcepcional'),
+
+    path('grupos/', views.ListadoGrupos.as_view(), name='lista_grupos'),
+    path('grupos/crear/', views.CrearGrupo.as_view(), name='crear_grupo'),
+    path('grupos/editar/<int:pk>/', views.ActualizarGrupo.as_view(), name='editar_grupo'),
+    path('grupos/eliminar/<int:pk>/', views.EliminarGrupo.as_view(), name='eliminar_grupo'),
+
+    path('accounts/', include('django.contrib.auth.urls')),
+    path('login/', auth_views.LoginView.as_view(), name='login'),
+    path('logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('registro/', views.registro, name='registro'),
+
+    path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
+    path('redoc/', schema_view.with_ui('redoc', cache_timeout=0), name='schema-redoc'),
 ]

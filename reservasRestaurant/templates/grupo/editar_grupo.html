@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Grupo — Mesa &amp; Sala{% endblock %}
+
+{% block extra_css %}
+<style>
+    .card-crud form input[type="text"] {
+        display: block;
+        width: 100%;
+        padding: 0.375rem 0.75rem;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--ink-primary);
+        background-color: #fff;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+    }
+    .card-crud form input[type="text"]:focus {
+        border-color: var(--accent-terracotta);
+        outline: 0;
+        box-shadow: 0 0 0 0.2rem rgba(184, 80, 42, 0.2);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2 mb-4">
+    <div>
+        <h1 class="fw-bold mb-1">Editar grupo</h1>
+        <p class="text-secondary small mb-0">Modifica los permisos y usuarios asignados al grupo.</p>
+    </div>
+    <a href="{% url 'lista_grupos' %}" class="btn btn-outline-bistro">
+        <i class="bi bi-arrow-left me-1"></i> Volver a la lista
+    </a>
+</div>
+
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card-crud p-4">
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {% for error in form.non_field_errors %}
+                            <div>{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+
+                {% for field in form %}
+                    {% if field.name == 'permissions' or field.name == 'usuarios' %}
+                        <div class="mb-3">
+                            <label class="form-label fw-medium d-block">
+                                {% if field.name == 'permissions' %}Permisos{% else %}Usuarios{% endif %}
+                            </label>
+                            <div class="border rounded p-3" style="max-height: 220px; overflow-y: auto; background-color: var(--bg-canvas);">
+                                {% for checkbox in field %}
+                                    <div class="form-check mb-1">
+                                        {{ checkbox.tag }}
+                                        <label class="form-check-label {% if field.name == 'permissions' %}small{% endif %}" for="{{ checkbox.id_for_label }}">
+                                            {{ checkbox.choice_label }}
+                                        </label>
+                                    </div>
+                                {% empty %}
+                                    <span class="text-secondary small">No hay registros disponibles.</span>
+                                {% endfor %}
+                            </div>
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in field.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <div class="mb-3">
+                            <label class="form-label fw-medium" for="{{ field.id_for_label }}">
+                                {% if field.name == 'name' %}Nombre del grupo{% else %}{{ field.label }}{% endif %}
+                            </label>
+                            {{ field }}
+                            {% if field.errors %}
+                                <div class="text-danger small mt-1">
+                                    {% for error in field.errors %}{{ error }}{% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+
+                <div class="d-flex justify-content-end gap-2 pt-2">
+                    <a href="{% url 'lista_grupos' %}" class="btn btn-outline-bistro">Cancelar</a>
+                    <button type="submit" class="btn btn-terracotta">
+                        <i class="bi bi-check-lg me-1"></i> Actualizar grupo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

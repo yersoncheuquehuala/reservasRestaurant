@@ -2,3 +2,9 @@ CREATE DATABASE reservasRestaurant;
 CREATE USER 'Admin'@'%' IDENTIFIED BY 'password123';
 GRANT ALL PRIVILEGES ON reservasRestaurant.* TO 'Admin'@'%';
 FLUSH PRIVILEGES;
+
+CREATE DATABASE IF NOT EXISTS reservasRestaurant CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+CREATE USER IF NOT EXISTS 'Admin'@'localhost' IDENTIFIED BY 'password123';
+ALTER USER 'Admin'@'localhost' IDENTIFIED BY 'password123';
+GRANT ALL PRIVILEGES ON reservasRestaurant.* TO 'Admin'@'localhost';
+FLUSH PRIVILEGES;

@@ -1,92 +1,162 @@
 {% extends "base.html" %}
 
-{% block title %}CRUD — Mesa &amp; Sala{% endblock %}
+{% block title %}{% if user.is_authenticated %}CRUD — Mesa &amp; Sala{% else %}Bienvenido — Mesa &amp; Sala{% endif %}{% endblock %}
 
 {% block content %}
-<div class="mb-4">
-    <h1 class="fw-bold mb-1">Gestión</h1>
-    <p class="text-secondary small mb-0">Selecciona el modelo para administrar sus registros.</p>
-</div>
-
-<div class="row g-3">
-    <div class="col-sm-6 col-lg-3">
-        <div class="card-crud d-flex flex-column justify-content-between">
-            <div>
-                <div class="fw-bold fs-5 mb-1">Rol</div>
-                <p class="text-secondary small mb-3">Perfiles y niveles de acceso.</p>
-            </div>
-            <a href="{% url 'lista_rol' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
-        </div>
+{% if user.is_authenticated %}
+    <div class="mb-4">
+        <h1 class="fw-bold mb-1">Gestión</h1>
+        <p class="text-secondary small mb-0">Selecciona el modelo para administrar sus registros.</p>
     </div>
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card-crud d-flex flex-column justify-content-between">
-            <div>
-                <div class="fw-bold fs-5 mb-1">Usuario</div>
-                <p class="text-secondary small mb-3">Clientes, recepción y administración.</p>
+    <div class="row g-3">
+        {% if perms.reservasRestaurant.view_rol %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-crud d-flex flex-column justify-content-between">
+                <div>
+                    <div class="fw-bold fs-5 mb-1">Rol</div>
+                    <p class="text-secondary small mb-3">Perfiles y niveles de acceso.</p>
+                </div>
+                <a href="{% url 'lista_rol' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
             </div>
-            <a href="{% url 'lista_usuario' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
         </div>
-    </div>
+        {% endif %}
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card-crud d-flex flex-column justify-content-between">
-            <div>
-                <div class="fw-bold fs-5 mb-1">Restaurante</div>
-                <p class="text-secondary small mb-3">Sucursales, horarios y políticas.</p>
+        {% if perms.reservasRestaurant.view_usuario %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-crud d-flex flex-column justify-content-between">
+                <div>
+                    <div class="fw-bold fs-5 mb-1">Usuario</div>
+                    <p class="text-secondary small mb-3">Clientes, recepción y administración.</p>
+                </div>
+                <a href="{% url 'lista_usuario' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
             </div>
-            <a href="{% url 'lista_restaurante' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
         </div>
-    </div>
+        {% endif %}
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card-crud d-flex flex-column justify-content-between">
-            <div>
-                <div class="fw-bold fs-5 mb-1">Mesa</div>
-                <p class="text-secondary small mb-3">Capacidad, ubicación y disponibilidad.</p>
+        {% if perms.auth.view_group %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-crud d-flex flex-column justify-content-between">
+                <div>
+                    <div class="fw-bold fs-5 mb-1">Grupo</div>
+                    <p class="text-secondary small mb-3">Permisos y asignación de usuarios.</p>
+                </div>
+                <a href="{% url 'lista_grupos' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
             </div>
-            <a href="{% url 'lista_mesa' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
         </div>
-    </div>
+        {% endif %}
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card-crud d-flex flex-column justify-content-between">
-            <div>
-                <div class="fw-bold fs-5 mb-1">Reserva</div>
-                <p class="text-secondary small mb-3">Fechas, horarios, cupos y estado.</p>
+        {% if perms.reservasRestaurant.view_restaurante %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-crud d-flex flex-column justify-content-between">
+                <div>
+                    <div class="fw-bold fs-5 mb-1">Restaurante</div>
+                    <p class="text-secondary small mb-3">Sucursales, horarios y políticas.</p>
+                </div>
+                <a href="{% url 'lista_restaurante' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
             </div>
-            <a href="{% url 'lista_reserva' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
         </div>
-    </div>
+        {% endif %}
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card-crud d-flex flex-column justify-content-between">
-            <div>
-                <div class="fw-bold fs-5 mb-1">ReservaMesa</div>
-                <p class="text-secondary small mb-3">Asignación de mesas por reserva.</p>
+        {% if perms.reservasRestaurant.view_mesa %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-crud d-flex flex-column justify-content-between">
+                <div>
+                    <div class="fw-bold fs-5 mb-1">Mesa</div>
+                    <p class="text-secondary small mb-3">Capacidad, ubicación y disponibilidad.</p>
+                </div>
+                <a href="{% url 'lista_mesa' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
             </div>
-            <a href="{% url 'lista_reservamesa' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
         </div>
-    </div>
+        {% endif %}
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card-crud d-flex flex-column justify-content-between">
-            <div>
-                <div class="fw-bold fs-5 mb-1">HistorialEstadoReserva</div>
-                <p class="text-secondary small mb-3">Auditoría de cambios de estado.</p>
+        {% if perms.reservasRestaurant.view_reserva %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-crud d-flex flex-column justify-content-between">
+                <div>
+                    <div class="fw-bold fs-5 mb-1">Reserva</div>
+                    <p class="text-secondary small mb-3">Fechas, horarios, cupos y estado.</p>
+                </div>
+                <a href="{% url 'lista_reserva' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
             </div>
-            <a href="{% url 'lista_historialestadoreserva' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
         </div>
-    </div>
+        {% endif %}
 
-    <div class="col-sm-6 col-lg-3">
-        <div class="card-crud d-flex flex-column justify-content-between">
-            <div>
-                <div class="fw-bold fs-5 mb-1">SituacionExcepcional</div>
-                <p class="text-secondary small mb-3">Incidencias y bloqueos operativos.</p>
+        {% if perms.reservasRestaurant.view_reservamesa %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-crud d-flex flex-column justify-content-between">
+                <div>
+                    <div class="fw-bold fs-5 mb-1">ReservaMesa</div>
+                    <p class="text-secondary small mb-3">Asignación de mesas por reserva.</p>
+                </div>
+                <a href="{% url 'lista_reservamesa' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
             </div>
-            <a href="{% url 'lista_situacionexcepcional' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
+        </div>
+        {% endif %}
+
+        {% if perms.reservasRestaurant.view_historialestadoreserva %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-crud d-flex flex-column justify-content-between">
+                <div>
+                    <div class="fw-bold fs-5 mb-1">HistorialEstadoReserva</div>
+                    <p class="text-secondary small mb-3">Auditoría de cambios de estado.</p>
+                </div>
+                <a href="{% url 'lista_historialestadoreserva' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if perms.reservasRestaurant.view_situacionexcepcional %}
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-crud d-flex flex-column justify-content-between">
+                <div>
+                    <div class="fw-bold fs-5 mb-1">SituacionExcepcional</div>
+                    <p class="text-secondary small mb-3">Incidencias y bloqueos operativos.</p>
+                </div>
+                <a href="{% url 'lista_situacionexcepcional' %}" class="btn btn-terracotta btn-sm w-100">Gestionar</a>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+{% else %}
+    <div class="row justify-content-center py-4 py-md-5">
+        <div class="col-md-9 col-lg-7">
+            <div class="card-crud p-4 p-md-5 text-center">
+                <div class="mb-3">
+                    <span class="d-inline-flex align-items-center justify-content-center rounded-circle"
+                          style="width: 4.25rem; height: 4.25rem; background-color: rgba(200, 75, 35, 0.12); color: var(--accent-terracotta);">
+                        <i class="bi bi-cup-hot-fill fs-2"></i>
+                    </span>
+                </div>
+
+                <span class="badge rounded-pill text-bg-light border mb-2">Sistema de Gestión de Reservas</span>
+                <h1 class="display-6 fw-bold mb-2">Bienvenido a Mesa &amp; Sala</h1>
+                <p class="text-secondary mb-4 mx-auto" style="max-width: 480px;">
+                    Administra reservas, disponibilidad de mesas, sucursales y control de acceso del restaurante desde un solo lugar. Inicia sesión con tu cuenta para continuar.
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+                    <a href="{% url 'login' %}" class="btn btn-terracotta btn-lg px-4">
+                        <i class="bi bi-box-arrow-in-right me-2"></i> Iniciar sesión
+                    </a>
+                </div>
+
+                <div class="row g-2 pt-3 border-top text-start small text-secondary">
+                    <div class="col-sm-4">
+                        <i class="bi bi-calendar-check me-1" style="color: var(--accent-terracotta);"></i>
+                        Control de reservas
+                    </div>
+                    <div class="col-sm-4">
+                        <i class="bi bi-grid-1x2 me-1" style="color: var(--accent-terracotta);"></i>
+                        Gestión de mesas
+                    </div>
+                    <div class="col-sm-4">
+                        <i class="bi bi-shield-check me-1" style="color: var(--accent-terracotta);"></i>
+                        Roles y permisos
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
-</div>
+{% endif %}
 {% endblock %}

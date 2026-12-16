@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Acceso denegado (403) — Mesa &amp; Sala{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center py-4">
+    <div class="col-md-8 col-lg-6">
+        <div class="card-crud p-4 p-md-5 text-center">
+            <div class="mb-3">
+                <i class="bi bi-shield-lock-fill" style="font-size: 3rem; color: var(--accent-terracotta);"></i>
+            </div>
+            <span class="badge rounded-pill text-bg-light border mb-2">Error 403</span>
+            <h1 class="h2 fw-bold mb-2">Acceso denegado</h1>
+            <p class="text-secondary mb-4">
+                No tienes los permisos necesarios para acceder a esta sección o realizar esta acción.
+            </p>
+
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <button type="button" onclick="history.back()" class="btn btn-outline-bistro">
+                    <i class="bi bi-arrow-left me-1"></i> Volver atrás
+                </button>
+                <a href="{% url 'home' %}" class="btn btn-terracotta">
+                    <i class="bi bi-house-door me-1"></i> Ir al inicio
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

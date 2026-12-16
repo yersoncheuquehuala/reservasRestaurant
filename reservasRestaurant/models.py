@@ -1,6 +1,7 @@
 from django.db import models
 from django.db.models import CASCADE
 from django.utils.timezone import now
+from django.contrib.auth.models import AbstractUser
 
 
 class Rol(models.Model):
@@ -16,13 +17,12 @@ class Rol(models.Model):
         return self.nombre
 
 
-class Usuario(models.Model):
-    rol = models.ForeignKey(Rol, on_delete=CASCADE)
-    nombre = models.CharField(max_length=100, null=False)
-    apellidos = models.CharField(max_length=150, null=False)
-    email = models.EmailField(null=False)
-    telefono = models.CharField(max_length=20, null=False)
-    password = models.CharField(max_length=128, null=False)
+class Usuario(AbstractUser):
+    rol = models.ForeignKey(Rol, on_delete=models.CASCADE, null=True, blank=True)
+    nombre = models.CharField(max_length=100)
+    apellidos = models.CharField(max_length=150)
+    email = models.EmailField(unique=True)
+    telefono = models.CharField(max_length=20)
     calificacion_comportamiento = models.FloatField(default=0.0)
     total_inasistencias = models.IntegerField(default=0)
     ultimo_acceso = models.DateTimeField(default=now)
@@ -31,7 +31,7 @@ class Usuario(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-                return self.nombre
+        return self.nombre or self.username
 
 
 class Restaurante(models.Model):

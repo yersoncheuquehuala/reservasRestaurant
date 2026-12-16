@@ -1,5 +1,6 @@
 from django import forms
 from reservasRestaurant.models import Rol, Usuario, Restaurante, Mesa, Reserva, ReservaMesa, HistorialEstadoReserva, SituacionExcepcional
+from django.contrib.auth.models import Group, Permission
 
 class RolForm(forms.ModelForm):
     class Meta:
@@ -37,12 +38,14 @@ class RolFormEstado(forms.ModelForm):
 class UsuarioForm(forms.ModelForm):
     confirmar_password = forms.CharField(
         label='Confirmar contraseña',
+        required=False,
         widget=forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Repite la contraseña'})
     )
 
     class Meta:
         model = Usuario
         fields = [
+            'username',
             'rol',
             'nombre',
             'apellidos',
@@ -52,6 +55,7 @@ class UsuarioForm(forms.ModelForm):
             'confirmar_password',
         ]
         widgets = {
+            'username': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nombre de usuario'}),
             'rol': forms.Select(attrs={'class': 'form-select'}),
             'nombre': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Nombres del usuario'}),
             'apellidos': forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Apellidos del usuario'}),
@@ -60,11 +64,40 @@ class UsuarioForm(forms.ModelForm):
             'password': forms.PasswordInput(attrs={'class': 'form-control', 'placeholder': 'Contraseña'}),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        if self.instance.pk:
+            # Al editar, permite dejar la contraseña en blanco para no cambiarla
+            self.fields['password'].required = False
+            self.fields['confirmar_password'].required = False
+        else:
+            # Al crear, obliga a ingresar contraseña
+            self.fields['password'].required = True
+            self.fields['confirmar_password'].required = True
+
     def clean(self):
         cleaned_data = super().clean()
-        if cleaned_data.get('password') != cleaned_data.get('confirmar_password'):
-            self.add_error('confirmar_password', 'Las contraseñas no coinciden.')
+        password = cleaned_data.get('password')
+        confirmar = cleaned_data.get('confirmar_password')
+
+        if password or confirmar:
+            if password != confirmar:
+                self.add_error('confirmar_password', 'Las contraseñas no coinciden.')
         return cleaned_data
+
+    def save(self, commit=True):
+        password_anterior = self.instance.password if self.instance.pk else None
+        user = super().save(commit=False)
+        password = self.cleaned_data.get('password')
+
+        if password:
+            user.set_password(password)
+        elif password_anterior:
+            user.password = password_anterior
+
+        if commit:
+            user.save()
+        return user
 
 
 class UsuarioFormEstado(forms.ModelForm):
@@ -401,3 +434,30 @@ class SituacionExcepcionalFormEstado(forms.ModelForm):
                 'class': 'form-check-input'
             }),
         }
+
+class FormularioGrupo(forms.ModelForm):
+  permissions = forms.ModelMultipleChoiceField(
+      queryset=Permission.objects.all(),
+      required=False,
+      widget=forms.CheckboxSelectMultiple
+  )
+  usuarios = forms.ModelMultipleChoiceField(
+      queryset=Usuario.objects.all(),
+      required=False,
+      widget=forms.CheckboxSelectMultiple
+  )
+
+  class Meta:
+      model = Group
+      fields = ["name", "permissions"]
+
+  def __init__(self, *args, **kwargs):
+      super().__init__(*args, **kwargs)
+      if self.instance.pk:
+          self.fields["usuarios"].initial = self.instance.user_set.all()
+
+  def save(self, commit=True):
+      grupo = super().save(commit=commit)
+      if commit:
+          grupo.user_set.set(self.cleaned_data["usuarios"])
+      return grupo
