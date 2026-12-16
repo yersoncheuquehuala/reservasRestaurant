@@ -5,6 +5,7 @@ from django.urls import reverse_lazy
 from django.shortcuts import redirect
 from django.contrib.auth.decorators import login_required
 from rest_framework.authentication import SessionAuthentication
+from rest_framework.permissions import IsAuthenticated
 from django.contrib import messages
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.mixins import (LoginRequiredMixin, PermissionRequiredMixin)
@@ -389,3 +390,45 @@ class SituacionExcepcionalDetailView(LoginRequiredMixin, PermissionRequiredMixin
     permission_required = "reservasRestaurant.view_situacionexcepcional"
     model = SituacionExcepcional
     template_name = 'SituacionExcepcional/detalle_situacionexcepcional.html'
+
+
+# API REST (ViewSets)
+class RolViewSet(viewsets.ModelViewSet):
+    queryset = Rol.objects.all()
+    serializer_class = RolSerializer
+    permission_classes = [IsAuthenticated]
+
+class UsuarioViewSet(viewsets.ModelViewSet):
+    queryset = Usuario.objects.all()
+    serializer_class = UsuarioSerializer
+    permission_classes = [IsAuthenticated]
+
+class RestauranteViewSet(viewsets.ModelViewSet):
+    queryset = Restaurante.objects.all()
+    serializer_class = RestauranteSerializer
+    permission_classes = [IsAuthenticated]
+
+class MesaViewSet(viewsets.ModelViewSet):
+    queryset = Mesa.objects.all()
+    serializer_class = MesaSerializer
+    permission_classes = [IsAuthenticated]
+
+class ReservaViewSet(viewsets.ModelViewSet):
+    queryset = Reserva.objects.all()
+    serializer_class = ReservaSerializer
+    permission_classes = [IsAuthenticated]
+
+class ReservaMesaViewSet(viewsets.ModelViewSet):
+    queryset = ReservaMesa.objects.all()
+    serializer_class = ReservaMesaSerializer
+    permission_classes = [IsAuthenticated]
+
+class HistorialEstadoReservaViewSet(viewsets.ModelViewSet):
+    queryset = HistorialEstadoReserva.objects.all()
+    serializer_class = HistorialEstadoReservaSerializer
+    permission_classes = [IsAuthenticated]
+
+class SituacionExcepcionalViewSet(viewsets.ModelViewSet):
+    queryset = SituacionExcepcional.objects.all()
+    serializer_class = SituacionExcepcionalSerializer
+    permission_classes = [IsAuthenticated]

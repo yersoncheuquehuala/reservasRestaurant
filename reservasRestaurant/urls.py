@@ -8,14 +8,14 @@ from drf_yasg import openapi
 
 router = routers.DefaultRouter()
 
-#router.register(r'rol', views.RolViewSet)
-#router.register(r'usuario', views.UsuarioViewSet)
-#router.register(r'restaurante', views.RestauranteViewSet)
-#router.register(r'mesa', views.MesaViewSet)
-#router.register(r'reserva', views.ReservaViewSet)
-#router.register(r'reservamesa', views.ReservaMesaViewSet)
-#router.register(r'historialestadoreserva', views.HistorialEstadoReservaViewSet)
-#router.register(r'situacionexcepcional', views.SituacionExcepcionalViewSet)
+router.register(r'rol', views.RolViewSet)
+router.register(r'usuario', views.UsuarioViewSet)
+router.register(r'restaurante', views.RestauranteViewSet)
+router.register(r'mesa', views.MesaViewSet)
+router.register(r'reserva', views.ReservaViewSet)
+router.register(r'reservamesa', views.ReservaMesaViewSet)
+router.register(r'historialestadoreserva', views.HistorialEstadoReservaViewSet)
+router.register(r'situacionexcepcional', views.SituacionExcepcionalViewSet)
 
 schema_view = get_schema_view(
     openapi.Info(
@@ -29,6 +29,7 @@ schema_view = get_schema_view(
 
 urlpatterns = [
     #path('admin/', admin.site.urls),
+    path('api/', include(router.urls)),
 
     path('Rol/', views.RolListView.as_view(), name='lista_rol'),
     path('Rol/crear', views.RolCreateView.as_view(), name='crear_rol'),
